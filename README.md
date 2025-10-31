@@ -31,7 +31,7 @@ Este proyecto usa [`uv`](https://docs.astral.sh/uv/), el gestor de paquetes y en
 
 1. **Clona el repositorio**
    ```bash
-   git clone [`git_repo`](https://github.com/HEAM275/Unit_converter.git)
+   git clone https://github.com/HEAM275/Unit_converter.git
    cd conversor-unidades
 
 2. **Crea y activa un entorno virtual con uv**
