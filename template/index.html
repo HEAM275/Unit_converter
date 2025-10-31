@@ -1,0 +1,54 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Unidades</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Conversor de Unidades</h1>
+        </header>
+
+        <div class="nav-tabs" id="tipoSelector">
+            {% for t in tipos %}
+            <button class="nav-tab" data-tipo="{{ t }}">
+                <span>{{ ICONOS[t] }}</span>
+                {{ t.capitalize() }}
+            </button>
+            {% endfor %}
+        </div>
+
+        <form id="conversionForm">
+            <div class="form-group">
+                <label for="unidad_origen">De:</label>
+                <select id="unidad_origen" name="unidad_origen" required></select>
+            </div>
+
+            <div class="form-group">
+                <label for="unidad_destino">A:</label>
+                <select id="unidad_destino" name="unidad_destino" required></select>
+            </div>
+
+            <div class="form-group">
+                <label for="valor">Valor:</label>
+                <input type="number" id="valor" name="valor" step="any" required placeholder="Ej. 100">
+            </div>
+
+            <button type="submit">Convertir</button>
+        </form>
+
+        <div id="resultado"></div>
+    </div>
+
+    <!-- Inyectar datos para el JS -->
+    <script>
+        window.UNIDADES_DATA = {{ unidades | tojson }};
+        window.ICONOS = {{ {'longitud': '📏', 'peso': '⚖️', 'temperatura': '🌡️'} | tojson }};
+    </script>
+    <script src="{{ url_for('static', path='/js/script.js') }}"></script>
+</body>
+</html>
